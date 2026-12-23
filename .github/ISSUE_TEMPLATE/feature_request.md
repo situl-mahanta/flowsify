@@ -1,6 +1,6 @@
 ---
 name: Idea or feature request
-about: Suggest something FlowState should do
+about: Suggest something Flowsify should do
 labels: enhancement
 ---
 

@@ -13,7 +13,7 @@ A short description, and what you expected instead.
 3.
 
 **Version and browser**
-FlowState version (start screen footer or About), browser and operating system.
+Flowsify version (About dialog), browser, and operating system.
 
 **Files**
 If possible, attach a small file that shows the problem: a public or anonymised FCS file, or a synthetic one.
