@@ -1,0 +1,588 @@
+/* SPDX-License-Identifier: AGPL-3.0-only
+ * FlowState — Proliferation (dye dilution model) view styles.
+ * Clinical 2-step control-first layout using FlowState's design tokens.
+ */
+
+.prolif-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.prolif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.prolif-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 240px;
+}
+
+.prolif-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.prolif-disclaimer {
+  font-size: 11.5px;
+  color: var(--warn-text);
+  font-weight: 500;
+}
+
+.prolif-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.prolif-empty {
+  max-width: 600px;
+  margin: 28px auto;
+}
+
+.prolif-empty h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.prolif-shell {
+  display: grid;
+  grid-template-columns: 304px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .prolif-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Left parameter console */
+.prolif-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prolif-sec {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.prolif-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.prolif-sec-step {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.prolif-sec-title {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.prolif-sec .frow {
+  grid-template-columns: 92px minmax(0, 1fr);
+  margin-bottom: 6px;
+}
+
+.prolif-sec .frow:last-child {
+  margin-bottom: 0;
+}
+
+.prolif-ctrl-readout {
+  margin-top: 6px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel-alt);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.prolif-ctrl-readout strong {
+  color: var(--text);
+}
+
+.prolif-ctrl-readout.warn {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.prolif-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+/* Collapsible Advanced section */
+.prolif-adv {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.prolif-adv > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.prolif-adv > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prolif-adv > summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.prolif-adv[open] > summary {
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.prolif-adv[open] > summary::after {
+  content: '−';
+}
+
+.prolif-adv-body {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prolif-adv-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prolif-adv-sub {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-3);
+}
+
+.prolif-adv-body .frow {
+  grid-template-columns: 92px minmax(0, 1fr);
+  margin-bottom: 5px;
+}
+
+/* Right stage */
+.prolif-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Canvas panel (Step 1 Control + Step 2 Stimulated) */
+.prolif-canvas-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.prolif-canvas-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-alt);
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.prolif-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.prolif-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prolif-step-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.prolif-canvas-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.prolif-canvas-meta.warn {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.prolif-ctrl-canvas-wrap {
+  width: 100%;
+  height: 224px;
+  position: relative;
+  background: #ffffff;
+  touch-action: none;
+}
+
+.prolif-ctrl-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.prolif-canvas-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 5px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--panel-alt);
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.prolif-ctrl-empty {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+/* Stimulated tube quick switcher inside Step 2 */
+.prolif-tube-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  overflow-x: auto;
+}
+
+.prolif-tube-btn {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.prolif-tube-btn:hover {
+  color: var(--text);
+}
+
+.prolif-tube-btn.on {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.prolif-canvas-wrap {
+  width: 100%;
+  height: 336px;
+  position: relative;
+  background: #ffffff;
+}
+
+.prolif-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Metric strip */
+.prolif-metrics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 1200px) {
+  .prolif-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .prolif-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.prolif-kpi {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 7px 9px;
+  min-width: 0;
+}
+
+.prolif-kpi-lbl {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prolif-kpi-val {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.prolif-kpi-sub {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Diagnostics bar */
+.prolif-gof-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+
+.prolif-gof-bar strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Warnings panel */
+.prolif-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prolif-warn-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--panel-alt);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.prolif-warn-item.unreliable {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 7%, var(--panel));
+}
+
+.prolif-warn-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex: none;
+  padding-top: 1px;
+}
+
+.prolif-warn-item.unreliable .prolif-warn-tag {
+  color: var(--danger);
+}
+
+.prolif-warn-item.warning .prolif-warn-tag {
+  color: var(--warn-text);
+}
+
+.prolif-warn-item.info .prolif-warn-tag {
+  color: var(--accent);
+}
+
+/* Tabbed tables */
+.prolif-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 8px;
+  background: var(--panel-alt);
+}
+
+.prolif-tab {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.prolif-tab:hover {
+  color: var(--text);
+}
+
+.prolif-tab.on {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.prolif-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.prolif-table td,
+.prolif-table th {
+  font-variant-numeric: tabular-nums;
+  padding: 4px 8px;
+}
+
+.prolif-table tr.active-row {
+  background: var(--accent-soft);
+}
+
+.prolif-table tr.group-row td {
+  background: var(--panel-alt);
+  font-weight: 600;
+  border-top: 1px solid var(--line-strong);
+}
+
+.prolif-table tr.clickable {
+  cursor: pointer;
+}
+
+.prolif-table tr.clickable:hover td {
+  background: var(--hover);
+}
+
+.prolif-role-note {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.prolif-status-ok {
+  color: var(--ok);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.prolif-status-bad {
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.prolif-selected-bic td {
+  background: var(--accent-soft);
+  font-weight: 600;
+}

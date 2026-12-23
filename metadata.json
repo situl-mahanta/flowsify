@@ -1,0 +1,8 @@
+{
+  "name": "FlowState — Proliferation Modelling",
+  "description": "FlowState v0.10.5-beta with CFSE / CellTrace Violet dye-dilution proliferation modelling, Roederer (2011) indices, bootstrap confidence intervals, and publication-grade figure export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

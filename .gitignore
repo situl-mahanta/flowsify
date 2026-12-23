@@ -1,0 +1,33 @@
+node_modules/
+# build outputs (regenerate with npx vite build / npx vite build --mode single && python3 scripts/make_artifact.py)
+dist/
+dist-single/
+artifact/
+# never commit secrets or measured data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+server/ai-proxy/users.json
+server/ai-proxy/usage.json
+samples/*
+!samples/kaluza/
+samples/kaluza/*
+!samples/kaluza/.gitkeep
+*.fcs
+*.FCS
+*.lmd
+*.LMD
+*.wsp
+*.WSP
+*.analysis
+*.ANALYSIS
+*.protocol
+*.PROTOCOL
+*.composite
+*.COMPOSITE
+*.compensation
+*.COMPENSATION
+tests/lab_local*
+.DS_Store
