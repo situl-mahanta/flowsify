@@ -1,177 +1,104 @@
 # Flowsify
 
-**Minimalist flow cytometry analysis and publication-ready figures, right in your browser.**
-Gating, statistics, compensation, spectral unmixing, EV size (Mie) and MESF calibration, FlowJo import. No installation
-and no upload: your FCS files never leave your computer.
+**Minimalist, plot-first flow cytometry analysis right in your browser.**
+A calm, spacious workspace featuring an interactive 3D flow cytometer home screen, five color themes, and full local-first analysis — gating, compensation, spectral unmixing, EV size (Mie) and MESF calibration, statistics, plates, and publication-ready figures. No installation and no uploads: your FCS files never leave your computer.
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
-![Runs in the browser](https://img.shields.io/badge/runs%20in-the%20browser-2b7bd0)
-![Works offline](https://img.shields.io/badge/works-offline-2b7bd0)
+![Runs in the browser](https://img.shields.io/badge/runs%20in-the%20browser-2b5b9e)
+![Works offline](https://img.shields.io/badge/works-offline-2b5b9e)
 
-> Based on [FlowState](https://github.com/RueMGross/flowstate) (AGPL-3.0). Redesigned with a 3D cytometer home screen,
-> five color themes (Ivory, Sage, Lavender Mist, Ocean, Midnight), and a plot-first analysis workspace.
-> Contact: [situlmahanta@gmail.com](mailto:situlmahanta@gmail.com) · [github.com/situl-mahanta](https://github.com/situl-mahanta).
+> Built on [FlowState](https://github.com/RueMGross/flowstate) (`AGPL-3.0-only`).
+> Redesigned by [Situl Mahanta](https://github.com/situl-mahanta) · [situlmahanta@gmail.com](mailto:situlmahanta@gmail.com).
 > For research use only, not for diagnostic procedures or clinical decisions.
 
-![Flowsify with a gating figure page, the sample list, the gate tree and the settings panel](docs/images/hero.png)
+<p align="center">
+  <img src="docs/images/flowsify-analysis.png" alt="Flowsify minimalist analysis workspace with floating gating toolbar, slim Samples and Gates rail, and live statistics table" width="900">
+</p>
 
-A one-page overview with screenshots: [docs/FlowState-overview.pdf](docs/FlowState-overview.pdf).
+## Highlights
 
-## Get started
+### Interactive 3D Home Screen
+One uncluttered screen centered on a 3D flow cytometer you can drag or scroll to rotate. Hover any module to reveal its role and click straight into your workflow:
+- **Sample tube (FACS tube)** — start a new analysis and upload FCS/LMD files with live progress
+- **Analysis screen** — reopen or delete earlier analyses saved privately in your browser
+- **Laser & optics** — open a concise *How it works* overview
 
-1. **Open FlowState.** Download `flowstate-standalone.html` from the [latest release](https://github.com/RueMGross/flowstate/releases/latest) and
-   double-click it (Chrome, Edge, Firefox or Safari). Nothing to install; it works offline.
-2. **Drop your files.** Drag FCS or LMD files, a whole export folder, a FlowJo `.wsp`, a Gating-ML file or a saved
-   FlowState workspace onto the window. Wells and plates are recognised from keywords and names.
-3. **Gate, measure, export.** Draw or auto-gate, add statistics, lay out the figure and export PDF, SVG, PNG or TIFF.
-   Press `?` for all shortcuts.
+<p align="center">
+  <img src="docs/images/flowsify-home-ivory.png" alt="Flowsify 3D flow cytometer home screen in the Ivory theme" width="48%">
+  &nbsp;
+  <img src="docs/images/flowsify-home-midnight.png" alt="Flowsify 3D flow cytometer home screen in the Midnight theme" width="48%">
+</p>
 
-On the start screen you choose a conventional or a nanoscale experiment and whether you need MESF and/or size
-calibration; tools you do not need stay out of the way (Experiment > Setup changes this later).
+### Five Color Themes
+Switch instantly between **Ivory** (default), **Sage**, **Lavender Mist**, **Ocean**, and **Midnight**. Your choice persists across every view and session while keeping plot colormaps crisp and readable.
 
-<img src="docs/images/start.png" alt="Start screen: new analysis with conventional or nanoscale setup and calibrators, the example, and earlier analyses" width="720">
+<p align="center">
+  <img src="docs/images/flowsify-theme-sage.png" alt="Flowsify analysis workspace in the Sage theme" width="48%">
+  &nbsp;
+  <img src="docs/images/flowsify-analysis-midnight.png" alt="Flowsify analysis workspace in the Midnight theme" width="48%">
+</p>
 
-## What it does
+### Minimalist, Plot-First Analysis Workspace
+- **Maximum canvas room:** slim collapsible left rail for **Samples & Gates**, minimal top bar (file name, live autosave status, undo, redo, **Views** menu, **Export**, theme switcher), and full toolbar tucked away unless toggled on.
+- **Contextual Settings panel:** click any plot or gate to open its settings on the right; click anywhere else on the sheet to close it automatically. Advanced controls stay collapsed until needed.
+- **Left-click & drag plot creation:** drag anywhere on the empty worksheet to draw a box and choose the plot type (*Pseudocolor, Dot plot, Density, Contour, Zebra, Histogram,* or *Proliferation*).
+- **Exact size matching:** plots snap to match any existing plot's width or height while dragging or resizing (hold `Alt` to bypass), with one-click **Match size** options in the creation popup, right-click menu, and Inspector.
+- **Floating gating toolbar:** fast access to Select, Rectangle, Polygon, Ellipse, Quadrant, more tools, and one-click **Apply all** to propagate gates across samples.
+- **Direct axis controls:** click any X or Y axis label to change its parameter or switch between **Lin**, **Log**, **Biex**, and custom bounds.
+- **Live statistics dock:** collapsible table directly beneath the plot updating counts, `% Parent`, and `% Total` in real time. Double-click a gate to open its cells in a new plot; right-click for rename, copy, or delete.
+- **Responsive layout:** works smoothly on laptop and tablet screens with touch-friendly controls and drawer panels.
 
-### Gating: gate quickly, count exactly
+<p align="center">
+  <img src="docs/images/flowsify-analysis-inspector.png" alt="Flowsify contextual Gate and Plot settings panel opened when selecting a plot" width="900">
+</p>
 
-- Polygon, rectangle, ellipse, quadrant, range, split and Boolean (AND, OR, NOT) gates
-- Auto gate: click a cluster or drag a box, tune it from tight to loose, then OK
-- Gate trees per group or per sample, copy gates between groups, adjust a gate for one sample only
-- Full undo history, autosave in the browser, workspaces you can reopen anywhere
+## Full Analysis Capabilities
 
-<img src="docs/images/autogate.png" alt="Gating view with an auto gate preview around a cluster and a tight to loose slider" width="480">
+All core scientific engines remain intact and verified:
 
-### Figures ready for the journal
+- **Gating:** Polygon, rectangle, ellipse, quadrant, range, split, and Boolean (`AND`, `OR`, `NOT`) gates; semi-automated **Auto gate** with live tightness slider; gate trees per group or per sample; full undo/redo history.
+- **Publication figures:** Millimetre-accurate layouts (85, 120, 180 mm journal widths, A4, 16:9 slides), panel letters, repeating plots across samples, 20 colormaps (including viridis, magma), backgating, and export to **PDF, SVG, PNG, and TIFF** (up to 1200 dpi).
+- **Statistics & plates:** `% parent`, `% total`, `% ancestor`, counts, events/µL, median, mean, geometric mean, SD, CV, robust CV, percentiles, mode; CSV/Excel export; 96/384-well plate heatmaps and layouts.
+- **Compensation & spectral unmixing:** Live spillover fine-tuning, single-stain computation, `.comp`/FlowJo/text matrix import; spectral unmixing (OLS, WLS, non-negative) with autofluorescence and similarity/spreading checks.
+- **Nanoscale (EV & MESF):** Mie theory scatter-to-diameter calibration (spheres and core-shell particles) and fluorescence MESF/ERF/ABC bead calibration with saturation warnings and MIFlowCyt-EV style reports.
+- **High-dimensional tools:** PCA, downsampling, and sample concatenation.
+- **Proliferation:** Dye-dilution modeling with synchronized generation gates.
+- **Interoperability:** FCS 2.0–3.2 and Beckman LMD import; FlowJo `.wsp` import with side-by-side count verification; Gating-ML 2.0 import/export; population export to FCS 3.1 or CSV.
 
-- Lay out panels on a page in millimetres (journal widths 85, 120, 180 mm, A4, 16:9 slides) and export exactly that size
-- Repeat a plot for every sample, add panel letters, build a gating-strategy sheet from the gate tree
-- PDF with embedded fonts, SVG with editable text, PNG and TIFF up to 1200 dpi
-- 20 colormaps (viridis, magma, ...), pseudocolor, contour, density and dot plots, color by a third parameter, backgating
+## Privacy & Local Storage
 
-<img src="docs/images/figure.png" alt="Exported figure from a public FlowJo ICS workspace with gating strategy and panel letters" width="720">
+FCS files, workspaces, and figures are processed **entirely in your browser** and are never uploaded. Autosaved analyses are stored locally in your browser's **IndexedDB** (`Saved` indicator in the top bar). You can reopen or delete saved analyses from the 3D home screen's Analysis screen module.
 
-### Statistics tables in seconds
+An optional AI assistant is off by default and only contacts an external service when you explicitly start an action, previewing exactly what will be sent beforehand.
 
-- % of parent, of total or of any ancestor, counts and events/µL
-- Median, mean, geometric mean, SD, CV, robust CV, percentiles, mode; MFI of all channels with one button
-- Tables update when you move a gate; copy, CSV and Excel; bar and dot charts per sample or group
-- Plates: heatmaps of any statistic over 96 and 384 well plates, plate layouts that make groups
-
-<img src="docs/images/stats.png" alt="Statistics table with percent of parent, median and robust CV for five samples" width="720">
-
-### Compensation and spectral unmixing
-
-- Use the cytometer's matrix, fine-tune it with a live preview, or compute it from single stains
-- Import CytExpert `.comp`, FlowJo and text matrices; export TXT and CSV
-- Spectral unmixing (OLS, WLS, non-negative) with autofluorescence as its own channel, plus similarity, complexity,
-  spreading and leakage checks
-
-<img src="docs/images/unmix.png" alt="Reference spectra and similarity matrix from public Cytek Aurora controls" width="560">
-
-### Nanoscale: EV sizing and MESF calibration
-
-- Turn side scatter into particle diameter and scattering cross section with Mie theory (spheres and core-shell
-  particles, as in FCMPASS), with presets for nanoViS beads on the CytoFLEX nano
-- Fit the collection half-angle and size the beads back as a check; valid size range and low-resolution bands shown
-- Turn fluorescence into MESF, ERF or ABC units from bead kits; saturated beads are flagged, the calibrated bead range
-  is shown and values outside it are marked
-- Saturation warnings and a MIFlowCyt-EV style calibration report
-
-<img src="docs/images/size.png" alt="Size calibration: fitted half-angle, measured versus predicted bead signals and the bead table (public nanoViS data)" width="720">
-
-### Works with FlowJo, CytExpert, FlowLogic and others
-
-- FlowJo workspaces (`.wsp`) with gates, groups and compensation, with a side-by-side count check
-- Gating-ML 2.0 in and out (FlowKit, R/flowCore, Cytobank); populations as FCS 3.1 or CSV
-- FCS 2.0 to 3.2 and Beckman LMD; checked on public files from about 25 cytometer models (BD, Beckman Coulter, Cytek,
-  Sony, Thermo Fisher, Miltenyi, Agilent and others)
-
-<img src="docs/images/flowjo.png" alt="FlowJo counts next to FlowState counts after importing a public FlowJo workspace" width="560">
-
-### An optional AI assistant
-
-Off by default. Each action shows exactly what will be sent before anything is sent; event data and files never leave
-the browser, and sample and file names can be hidden.
-
-- Analyze new files: the AI reads the files not analyzed yet (and, if you attach it, your protocol as Excel, Word, CSV
-  or text: plate layout, conditions, experimental details) and proposes a plan (groups, gates, figures, tables) that
-  you tick off and comment on, has it revised if you like, then gates, builds the figures and tables and drafts the
-  results. Everything it makes carries a disclaimer, and one Undo removes it all
-- How do I …: ask how to do something in your own words; the answer points at the buttons to use (sends only the
-  question)
-- Describe experiment: reads what you measured and suggests groups, the setup and next steps
-- Gate with AI, gating-strategy suggestions, marker labels from your panel
-- Drafts of methods text and figure legends, and a check of your analysis for common problems
-- Runs on a claude.ai account, your own Anthropic API key, or a lab proxy (`server/ai-proxy/`)
-
-## Your data stay with you
-
-FCS files, workspaces and figures are processed locally in the browser and are never uploaded. The autosave copy is kept
-in the browser's storage (IndexedDB). The app loads nothing from other servers: no web fonts, no analytics, no CDN. Only
-the optional AI assistant contacts a service, and only when you start an AI action. The About dialog checks this at run
-time and names any server the page has contacted in the session.
-
-## Checked against other tools
-
-- FlowJo 10 workspace counts reproduced exactly, including polygons evaluated on FlowJo's gate grid
-- FCS values checked against FlowIO, statistics and compensation against FlowKit, Gating-ML against the FlowKit
-  compliance suite
-- Mie scattering checked against miepython and PyMieScatt; MESF regression against numpy
-
-More in [docs/DETAILS.md](docs/DETAILS.md): plates, the interoperability table, known limits, verification and the
-source layout.
-
-## Build from source
+## Run Locally
 
 ```bash
 npm ci
-npm run dev            # development server
-npm test               # tests
-npm run build          # static build in dist/
-npm run build:single   # one self-contained HTML file (artifact/flowstate-standalone.html, needs Python 3)
+npm run dev            # start development server on http://localhost:3000
+npm test               # run unit tests (vitest)
+npm run lint           # TypeScript typecheck
+npm run build          # production build in dist/
+npm run build:single   # standalone single-file HTML bundle (needs Python 3)
 ```
 
-React 18, TypeScript, Vite and zustand; no server needed. Details in [docs/DETAILS.md](docs/DETAILS.md).
+Built with React 18, TypeScript, Vite, Three.js, and Zustand. Additional technical documentation is available in [docs/DETAILS.md](docs/DETAILS.md).
 
 ## Contact
 
-Dr. Rüdiger Groß, Institute of Molecular Virology, Ulm University Medical Center, Germany.
-Questions, bug reports and ideas: [flow@nanoscale.app](mailto:flow@nanoscale.app) or a GitHub issue.
+- **Email:** [situlmahanta@gmail.com](mailto:situlmahanta@gmail.com)
+- **GitHub:** [github.com/situl-mahanta](https://github.com/situl-mahanta)
 
-## How to cite
+For upstream FlowState background and scientific validation details, see [docs/DETAILS.md](docs/DETAILS.md) and [CITATION.cff](CITATION.cff).
 
-If FlowState helps your work, please cite it (GitHub: "Cite this repository", from `CITATION.cff`):
+## License & Attribution
 
-> Groß R. FlowState: browser-based flow cytometry analysis. Version 0.10.5-beta. Institute of Molecular Virology, Ulm
-> University Medical Center; 2026.
+Flowsify is derived from **FlowState**, Copyright (C) 2026 Rüdiger Groß, Institute of Molecular Virology, Ulm University Medical Center.
 
-Methods used: Logicle display (Parks, Roederer and Moore 2006; Moore and Parks 2012), Mie scattering of spheres and
-coated spheres (Bohren and Huffman 1983), light-scatter calibration after FCMPASS (Welsh et al. 2020).
+This project is free software distributed under the GNU Affero General Public License, version 3 only (**`AGPL-3.0-only`**, see [LICENSE](LICENSE)). Any modified version shared or offered over a network must remain under `AGPL-3.0-only` with complete corresponding source code.
 
-## License
-
-Copyright (C) 2026 Rüdiger Groß, Institute of Molecular Virology, Ulm University Medical Center.
-
-FlowState is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public
-License as published by the Free Software Foundation, version 3 only (`AGPL-3.0-only`, full text in [LICENSE](LICENSE)).
-It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
-
-In short: anyone may use, share and change FlowState, also commercially; versions that are shared, or offered to others
-as a web service, must stay under the AGPL and come with their complete source code. For other terms, contact the
-copyright holder.
-
-Third-party components keep their own licenses (MIT, BSD, Apache-2.0, CC0, Matplotlib and Battelle licenses, SIL OFL
-fonts; all compatible with the AGPL); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The same text is bundled
-into the app (About FlowState). Screenshots show the built-in synthetic example or public data sets (FlowJo ICS
-workspace, Zenodo 16754553; Cytek Aurora reference controls, Zenodo 17457137; CytoFLEX nano nanoViS files, figshare
-31855687).
+Third-party libraries keep their respective compatible licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Screenshots show only the built-in synthetic example dataset.
 
 ## Trademarks
 
-FlowState is an independent project and is not affiliated with, endorsed by or sponsored by Beckman Coulter, BD /
-FlowJo, LLC, Cytek Biosciences, Thermo Fisher Scientific, Inivai Technologies (FlowLogic), De Novo Software or any other
-vendor. CytExpert, CytoFLEX, Kaluza, nanoViS, FlowJo, FACSDiva, SpectroFlo, Attune, FlowLogic, FCS Express and all
-other product names are trademarks of their respective owners and are used only to describe file compatibility,
-instruments and reagents.
+Flowsify is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Beckman Coulter, BD / FlowJo, LLC, Cytek Biosciences, Thermo Fisher Scientific, Inivai Technologies, De Novo Software, or any other vendor. Product names are trademarks of their respective owners and are used solely to describe file compatibility, instruments, and reagents.

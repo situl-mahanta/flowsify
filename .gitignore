@@ -11,10 +11,7 @@ artifact/
 *.key
 server/ai-proxy/users.json
 server/ai-proxy/usage.json
-samples/*
-!samples/kaluza/
-samples/kaluza/*
-!samples/kaluza/.gitkeep
+samples/
 *.fcs
 *.FCS
 *.lmd

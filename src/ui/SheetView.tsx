@@ -30,7 +30,7 @@ type DragState =
   | { kind: 'move'; x0: number; y0: number; start: Record<string, { x: number; y: number }>; moved: boolean; key: string; clickOnly: string | null }
   | { kind: 'resize'; id: string; handle: string; x0: number; y0: number; r0: Rect; key: string }
   | { kind: 'rubber'; x0: number; y0: number; additive: boolean; base: string[]; rect: Rect | null }
-  | { kind: 'create'; x0: number; y0: number; rect: Rect | null }
+  | { kind: 'create'; x0: number; y0: number; cx0: number; cy0: number; rect: Rect | null }
   | { kind: 'pan'; cx: number; cy: number; sl: number; st: number; moved?: boolean; tap?: boolean };
 
 const HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
@@ -439,9 +439,9 @@ export function SheetView({ readOnly }: { readOnly?: boolean } = {}) {
       return;
     }
     if (d.kind === 'create') {
+      // measure real pointer travel in screen pixels (so Inspector closing / sheet recentering never triggers a phantom drag)
+      if (!d.rect && Math.hypot(e.clientX - d.cx0, e.clientY - d.cy0) < 10) return;
       let r = rubberRect(d, e);
-      // ignore tiny jitter on a plain click so clicking outside a plot never flickers a preview box
-      if (!d.rect && Math.hypot(r.w, r.h) * zoom < 6) return;
       // snap width / height to any existing plot size when close (Alt bypasses)
       let matchText = '';
       if (!e.altKey) {
@@ -612,9 +612,10 @@ export function SheetView({ readOnly }: { readOnly?: boolean } = {}) {
         return;
       }
       const sh = live.current.sheet;
-      const raw = ev ? rubberRect(d, ev) : d.rect;
-      // plain click (without dragging) just deselects and closes the Inspector
-      if (!raw || Math.hypot(raw.w, raw.h) * live.current.zoom < 12) {
+      const screenDist = ev ? Math.hypot(ev.clientX - d.cx0, ev.clientY - d.cy0) : d.rect ? 999 : 0;
+      const raw = d.rect ? (ev ? rubberRect(d, ev) : d.rect) : null;
+      // plain click (without real pointer travel) just deselects and closes the Inspector
+      if (!raw || screenDist < 12) {
         setCreateRect(null);
         return;
       }
@@ -760,7 +761,7 @@ export function SheetView({ readOnly }: { readOnly?: boolean } = {}) {
     }
     e.preventDefault();
     st.setUI({ selectedItemIds: [], selectedPopId: null, keyItemId: null });
-    startDrag({ kind: 'create', x0: p.x, y0: p.y, rect: null }, e);
+    startDrag({ kind: 'create', x0: p.x, y0: p.y, cx0: e.clientX, cy0: e.clientY, rect: null }, e);
   };
 
   const onItemDown = (e: RPE<HTMLDivElement>, it: SheetItem) => {
